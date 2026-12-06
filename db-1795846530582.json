@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Desk lamp",
+      "category": "Office",
+      "price": 900
+    },
+    {
+      "id": 2,
+      "name": "Notebook",
+      "category": "Office",
+      "price": 120
+    },
+    {
+      "id": 3,
+      "name": "Water bottle",
+      "category": "Travel",
+      "price": 450
+    }
+  ],
+  "tickets": [
+    {
+      "id": 1,
+      "title": "VPN disconnects during calls",
+      "priority": "High",
+      "status": "New",
+      "owner": "",
+      "note": ""
+    },
+    {
+      "id": 2,
+      "title": "Printer leaves blank pages",
+      "priority": "Normal",
+      "status": "In Progress",
+      "owner": "Asha",
+      "note": ""
+    }
+  ]
+}

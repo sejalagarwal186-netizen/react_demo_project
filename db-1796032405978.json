@@ -1,0 +1,54 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Desk lamp",
+      "category": "Office",
+      "price": 900
+    },
+    {
+      "id": 2,
+      "name": "Notebook",
+      "category": "Office",
+      "price": 120
+    },
+    {
+      "id": 3,
+      "name": "Water bottle",
+      "category": "Travel",
+      "price": 450
+    },
+    {
+      "id": 4,
+      "name": "Headphones",
+      "category": "Electronics",
+      "price": 1500
+    }
+  ],
+  "tickets": [
+    {
+      "id": 1,
+      "title": "VPN disconnects during calls",
+      "priority": "High",
+      "status": "In Progress",
+      "owner": "asha",
+      "note": "Replaced USB keyboard"
+    },
+    {
+      "id": 2,
+      "title": "Printer leaves blank pages",
+      "priority": "Normal",
+      "status": "Resolved",
+      "owner": "Asha",
+      "note": "Replaced USB keyboard"
+    },
+    {
+      "title": "amazon",
+      "priority": "High",
+      "status": "New",
+      "owner": "",
+      "note": "",
+      "id": 3
+    }
+  ]
+}
