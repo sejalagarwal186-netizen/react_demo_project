@@ -11,7 +11,7 @@ export function useProducts() {
     async function load() {
       setStatus("loading");
       try {
-        const response = await fetch("http://localhost:3001/products", {
+        const response = await fetch("/api/products", {
           signal: controller.signal
         });
         if (!response.ok) throw new Error("Request failed");

@@ -1,4 +1,4 @@
-const API = "http://localhost:3001/tickets";
+const API = "/api/tickets";
 
 export async function sendTicket(method, path, body) {
   const response = await fetch(API + path, {
