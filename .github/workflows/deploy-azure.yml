@@ -1,0 +1,55 @@
+name: Catalogue Azure deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish to Azure after the build passes
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalogue-azure
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the code
+        run: npm run lint
+
+      - name: Build React
+        run: npm run build
+
+      - name: Package React and the Node.js API
+        run: |
+          npm prune --omit=dev
+          zip -qr app.zip dist node_modules package.json package-lock.json server.cjs db.json
+
+      - name: Deploy to Azure App Service
+        if: inputs.deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: app.zip
